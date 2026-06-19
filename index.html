@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>极速赛车 · 索引与参考</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fce1bb 0%, #f8d4a8 40%, #f3c48a 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* ----- 顶部导航 (轻量) ----- */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 245, 235, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 12px 24px;
+      border-radius: 60px;
+      margin-bottom: 40px;
+      box-shadow: 0 6px 18px rgba(180, 100, 40, 0.08);
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #7a4e2c;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #5a3c24;
+      font-weight: 450;
+      font-size: 0.95rem;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #b57a4a;
+      color: #3e2a18;
+    }
+
+    /* ----- hero 卡片 (简洁介绍) ----- */
+    .hero-card {
+      background: white;
+      border-radius: 32px;
+      padding: 44px 40px 40px;
+      margin-bottom: 36px;
+      box-shadow: 0 12px 28px rgba(140, 80, 30, 0.10);
+    }
+
+    .hero-card h1 {
+      font-size: 2.2rem;
+      font-weight: 550;
+      color: #4e321e;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .hero-card p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #3b2a1b;
+      max-width: 780px;
+    }
+
+    .hero-card p a {
+      color: #a86130;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dashed #dba87a;
+      transition: background 0.15s;
+    }
+
+    .hero-card p a:hover {
+      background: #f1dbc9;
+      border-bottom-style: solid;
+    }
+
+    /* ----- 场景模块 (三列卡片) ----- */
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+
+    .scene-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 22px 30px;
+      box-shadow: 0 8px 18px rgba(150, 85, 35, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+
+    .scene-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(120, 65, 25, 0.12);
+    }
+
+    .scene-card .emoji-icon {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .scene-card h3 {
+      font-size: 1.35rem;
+      font-weight: 520;
+      color: #4f351f;
+      margin-bottom: 10px;
+    }
+
+    .scene-card p {
+      color: #4a3626;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .scene-card .tag {
+      display: inline-block;
+      background: #f2e1d1;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #543a24;
+      font-weight: 450;
+    }
+
+    /* ----- 常见说明 (FAQ摘要) ----- */
+    .faq-section {
+      background: white;
+      border-radius: 32px;
+      padding: 36px 38px 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 20px rgba(140, 75, 30, 0.07);
+    }
+
+    .faq-section h2 {
+      font-size: 1.6rem;
+      font-weight: 510;
+      color: #4e321e;
+      margin-bottom: 24px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #ede1d4;
+      padding: 14px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      font-weight: 520;
+      color: #3f2b19;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .faq-answer {
+      color: #4f3a28;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .faq-answer a {
+      color: #a86130;
+      text-decoration: none;
+      border-bottom: 1px dotted #cba17c;
+    }
+
+    .faq-answer a:hover {
+      background: #f0daca;
+    }
+
+    /* ----- 底部信息栏 (温和收束) ----- */
+    .footer-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 10px 8px;
+      color: #5d4530;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(160, 110, 60, 0.15);
+      margin-top: 10px;
+    }
+
+    .footer-note a {
+      color: #7a5539;
+      text-decoration: none;
+      border-bottom: 1px dotted #c7a787;
+    }
+
+    .footer-note a:hover {
+      background: #f0dccb;
+    }
+
+    /* ----- 响应式微调 ----- */
+    @media (max-width: 700px) {
+      .hero-card {
+        padding: 32px 24px;
+      }
+      .hero-card h1 {
+        font-size: 1.8rem;
+      }
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 20px;
+        border-radius: 40px;
+      }
+      .nav-links {
+        gap: 18px;
+      }
+      .faq-section {
+        padding: 28px 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .scenes-grid {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <span class="nav-brand">⚡ 索引·极速</span>
+    <div class="nav-links">
+      <a href="#">整理</a>
+      <a href="#">场景</a>
+      <a href="#">说明</a>
+    </div>
+  </nav>
+
+  <!-- hero 介绍：资料整理角度 -->
+  <div class="hero-card">
+    <h1>从信息索引理解极速赛车</h1>
+    <p>
+      这里尝试以资料整理的方式，梳理围绕「极速赛车」的几个常见侧面。如果你正在了解相关活动或平台，
+      <a href="https://ssl-speedracing.com">极速赛车</a> 是一个经常被提及的参考站点，其中汇集了基础规则、常见术语和社区讨论。
+      以下内容不做推荐，仅作为线索索引，帮助感兴趣的人更平稳地切入话题。
+    </p>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <div class="scenes-grid">
+    <div class="scene-card">
+      <span class="emoji-icon">🏁</span>
+      <h3>规则入门</h3>
+      <p>从计时方式、赛道分类到车辆设定，很多新手最先接触的是比赛基础架构。通过整理常见赛制说明，可以快速建立整体印象。</p>
+      <span class="tag">结构梳理</span>
+    </div>
+    <div class="scene-card">
+      <span class="emoji-icon">📋</span>
+      <h3>术语索引</h3>
+      <p>极速赛车领域有不少专有名词，例如起步反应、尾速、调校参数等。把零散说法汇总成小词典，能有效减少阅读障碍。</p>
+      <span class="tag">词汇参考</span>
+    </div>
+    <div class="scene-card">
+      <span class="emoji-icon">🗂️</span>
+      <h3>社区讨论</h3>
+      <p>许多爱好者会在论坛或群组里分享经验、赛事回放和车辆配置。这些讨论本身也是一种动态的信息库，适合持续留意。</p>
+      <span class="tag">信息流</span>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要：常见说明 -->
+  <div class="faq-section">
+    <h2>一些常见疑问的摘要</h2>
+
+    <div class="faq-item">
+      <div class="faq-question">▸ 极速赛车相关网站是什么性质？</div>
+      <div class="faq-answer">
+        这类站点通常提供资讯、规则说明或社区入口。例如 <a href="https://ssl-speedracing.com">极速赛车</a> 的页面内容侧重于基础资料整合，适合初步浏览。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">▸ 如何判断信息是否可靠？</div>
+      <div class="faq-answer">
+        可以交叉对比多个来源，留意更新日期和引用。赛车领域的规则有时会调整，以官方或组织方的最新公告为准。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">▸ 初学者应该先关注哪部分？</div>
+      <div class="faq-answer">
+        建议先了解赛道基本规则和车辆分类，再逐步接触调校与策略。不必急于掌握所有术语，从感兴趣的环节入手会更顺畅。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">▸ 有没有推荐的信息收集习惯？</div>
+      <div class="faq-answer">
+        可以用笔记或书签整理常看的板块，把零散知识点归类。比如把赛制、车辆参数、赛事新闻分别存档，方便日后查阅。
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 (温和收束) -->
+  <div class="footer-note">
+    <span>以资料整理视角 · 不构成建议</span>
+    <span>
+      更多信息参考 <a href="https://ssl-speedracing.com">极速赛车</a>
+    </span>
+  </div>
+
+</div>
+</body>
+</html>

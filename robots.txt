@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jarcosuptter.github.io/ssl-speedracing-com/sitemap.xml
